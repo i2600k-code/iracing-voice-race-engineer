@@ -1,0 +1,16 @@
+# Real telemetry on Windows (not needed for --mock demo)
+pyirsdk>=1.3.5
+# Audio I/O: microphone recording for Q&A and voice output device
+# selection (--speech-device). Wheels bundle PortAudio; no build tools.
+sounddevice>=0.4
+# Offline speech on Windows via SAPI5 (not needed for console/VOICEVOX)
+pyttsx3>=2.90
+# --- Optional: driver Q&A by microphone (--qa) ---
+# Installed separately by the mic launcher .bat files. If any of them
+# fails, Q&A still works by typing questions -- see qa_demo.py.
+# SpeechRecognition>=3.10   (speech-to-text, Google Web Speech ja-JP)
+# sounddevice>=0.4          (microphone recording; NOT PyAudio, whose
+#                            source build fails on stock Windows PCs)
+# keyboard>=0.13.5          (push-to-talk hotkey F9)
+# vosk>=0.3.45              (offline recognition for --qa-recognizer vosk;
+#                            also needs the vosk-model-ja folder, see README)
