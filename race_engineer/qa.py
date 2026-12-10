@@ -18,6 +18,7 @@ from .telemetry import CORNER_JA, Snapshot
 
 # Order matters: more specific intents first.
 INTENTS = [
+    ("focus",    ("重点", "弱点", "気をつける", "focus")),
     ("sector",   ("セクター", "sector")),
     ("pit",      ("ピット", "給油", "pit")),
     ("fuel",     ("燃料", "ガソリン", "fuel")),
@@ -50,6 +51,17 @@ def answer(text: str, snap: Snapshot | None, engineer: RaceEngineer) -> str:
     if snap is None or not snap.is_connected:
         return "まだテレメトリに接続できていない。少し待って。"
     intent = parse_intent(text)
+
+    if intent == "focus":
+        # v7: answer from the TrackThirtyTwo ledger record, if any.
+        try:
+            text = engineer.personal_briefing(snap)
+        except Exception:
+            text = None
+        if text:
+            return text
+        return ("このコースと車の組み合わせは、台帳にまだデータがない。"
+                "走った後にCoachボードへ記録されると、次から重点を伝えられるよ。")
 
     if intent == "fuel":
         laps = engineer.fuel_laps_remaining(snap)

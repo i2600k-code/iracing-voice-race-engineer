@@ -11,8 +11,8 @@ if not defined PY (
 echo Installing needed parts - first run only, may take a minute.
 %PY% -m pip install -r requirements.txt
 echo.
-echo Starting Race Engineer - ADVICE edition - v3
-echo Normal announcements PLUS one driving advice per lap at most.
+echo Starting Race Engineer - ADVICE edition - v7
+echo Normal announcements PLUS advice and personal coaching (ledger briefing, coasting calls).
 echo Voice uses Windows native speech.
 echo Start iRacing and join a session, then wait.
 echo Press Ctrl+C to stop.

@@ -21,6 +21,153 @@ from .telemetry import CORNER_JA, Snapshot
 
 ADVICE_COOLDOWN_LAPS = 3
 
+# --- v7 personal coaching -------------------------------------------------
+FLAG_CHECKERED_BIT = 0x00000001   # SessionFlags: race finished
+PEDAL_EPS = 0.05                  # below this a pedal counts as released
+BRAKE_MARK = 0.3                  # brake input that arms a coasting episode
+POWER_MARK = 0.2                  # throttle input that ends a coasting episode
+MAX_COACH_CALLS_PER_LAP = 2       # user decision: at most 2 advice calls / lap
+
+
+class CoastTracker:
+    """Real-time coasting / late-power detection (v7, feature A).
+
+    Watches the pedals sample by sample. A "blank" (both pedals
+    released) only counts when the driver braked shortly before it --
+    that is the ledger's 'Stop coasting' pattern. A lift on a straight
+    with no braking before it is deliberate (fuel saving etc.) and is
+    ignored. Thresholds are per-car (cars.json coast_warn_s), because
+    the ledger shows a 'normal' blank is ~0.5 s in an SF23 but ~1.1 s
+    in the W13.
+
+    Also detects late power: steering unwinding after its peak while
+    the throttle stays shut for longer than power_delay_s (2.5 s).
+    """
+
+    def __init__(self):
+        self._lap: int | None = None
+        self._calls = 0
+        self._braked = False
+        self._blank_start: float | None = None
+        self._blank_braked = False
+        self._blank_fired = False
+        self._coast_total = 0.0
+        self._long_count = 0
+        self.lap_stats: dict[int, dict] = {}
+        # late-power state
+        self._steer_peak = 0.0
+        self._unwind_since: float | None = None
+        self._power_fired = False
+
+    # -- lap bookkeeping ---------------------------------------------------
+    def _rollover(self, lap: int):
+        if self._lap is not None:
+            self.lap_stats[self._lap] = {
+                "coast_total_s": self._coast_total,
+                "long_coast_count": self._long_count,
+                "calls": self._calls,
+            }
+        self._lap = lap
+        self._calls = 0
+        self._coast_total = 0.0
+        self._long_count = 0
+        self._blank_start = None
+        self._blank_fired = False
+        self._braked = False
+        self._steer_peak = 0.0
+        self._unwind_since = None
+        self._power_fired = False
+
+    def current_stats(self) -> dict:
+        return {"coast_total_s": self._coast_total,
+                "long_coast_count": self._long_count,
+                "calls": self._calls}
+
+    def summary(self) -> dict | None:
+        """Per-lap averages over finished laps plus the current one."""
+        rows = list(self.lap_stats.values())
+        current = self.current_stats()
+        if current["coast_total_s"] > 0 or current["calls"] > 0:
+            rows.append(current)
+        if not rows:
+            return None
+        n = len(rows)
+        return {
+            "laps": n,
+            "avg_coast_total_s": sum(r["coast_total_s"] for r in rows) / n,
+            "avg_long_coast": sum(r["long_coast_count"] for r in rows) / n,
+        }
+
+    # -- main feed -------------------------------------------------------------
+    def collect(self, snap: Snapshot, *, threshold_s: float,
+                power_delay_s: float, enabled: bool) -> list[tuple[str, str]]:
+        msgs: list[tuple[str, str]] = []
+        if snap.lap_completed != self._lap:
+            self._rollover(snap.lap_completed)
+        if not enabled:
+            self._blank_start = None
+            self._blank_fired = False
+            self._unwind_since = None
+            return msgs
+        now = snap.timestamp
+        blank = snap.throttle < PEDAL_EPS and snap.brake < PEDAL_EPS
+
+        # --- coasting episode -------------------------------------------
+        if snap.brake >= BRAKE_MARK:
+            self._close_blank(now)
+            self._braked = True
+        elif snap.throttle >= POWER_MARK:
+            self._close_blank(now)
+            self._braked = False
+        elif blank:
+            if self._blank_start is None:
+                self._blank_start = now
+                self._blank_braked = self._braked
+                self._blank_fired = False
+            duration = now - self._blank_start
+            if (self._blank_braked and not self._blank_fired
+                    and duration >= threshold_s
+                    and self._calls < MAX_COACH_CALLS_PER_LAP):
+                self._blank_fired = True
+                self._long_count += 1
+                self._calls += 1
+                if self._calls <= 1:
+                    msgs.append(("coast_warn",
+                                 f"今の空白、{duration:.1f}秒。いつもより長めだよ。"))
+                else:
+                    msgs.append(("coast_warn",
+                                 "空白が続いてる。ブレーキ離したらすぐ足を置いて。"))
+
+        # --- late power after the steering peak -------------------------
+        steer = abs(snap.steering_rad)
+        if steer > self._steer_peak:
+            self._steer_peak = steer
+            self._unwind_since = None
+            self._power_fired = False
+        if self._steer_peak >= 0.8 and steer < 0.35 * self._steer_peak:
+            if snap.throttle >= 0.3:
+                self._steer_peak = 0.0
+                self._unwind_since = None
+            elif snap.throttle < 0.1:
+                if self._unwind_since is None:
+                    self._unwind_since = now
+                elif (now - self._unwind_since >= power_delay_s
+                        and not self._power_fired
+                        and self._calls < MAX_COACH_CALLS_PER_LAP):
+                    self._power_fired = True
+                    self._calls += 1
+                    msgs.append(("power_delay",
+                                 "アクセルが遅れてる。ステアリングが戻り始めたら、"
+                                 "早めに踏んでいって。"))
+        return msgs
+
+    def _close_blank(self, now: float):
+        if self._blank_start is not None:
+            if self._blank_braked:
+                self._coast_total += now - self._blank_start
+            self._blank_start = None
+            self._blank_fired = False
+
 
 def _fmt_lap(seconds: float) -> str:
     m = int(seconds // 60)
@@ -31,6 +178,7 @@ def _fmt_lap(seconds: float) -> str:
 class AdviceEngine:
     def __init__(self, sectors: SectorTracker | None = None):
         self.sectors = sectors if sectors is not None else SectorTracker()
+        self.coast = CoastTracker()   # v7 real-time coasting detection
         self._reset_lap()
         self._lap_times: list[float] = []
         self._prev_temps: dict = {}
@@ -52,6 +200,34 @@ class AdviceEngine:
     # Called for every snapshot while on track.
     def collect(self, snap: Snapshot):
         self.sectors.collect(snap)
+        self._collect_braking(snap)
+
+    # v7: real-time coaching messages (coasting / late power). Called by
+    # the engineer on every evaluation; returns [(key, text), ...]. The
+    # per-car threshold comes from the engineer's config (cars.json
+    # presets land there), and detection is disabled on pit road, at low
+    # speed, before the first completed lap (out / pace lap proxy) and
+    # after the chequered flag (cool-down lap).
+    def realtime_messages(self, snap: Snapshot, engineer) -> list[tuple[str, str]]:
+        cfg = engineer.cfg if engineer is not None else {}
+        try:
+            threshold = float(cfg.get("coast_warn_s", 1.2))
+        except (TypeError, ValueError):
+            threshold = 1.2
+        try:
+            power_delay = float(cfg.get("power_delay_warn_s", 2.5))
+        except (TypeError, ValueError):
+            power_delay = 2.5
+        enabled = (snap.on_track and not snap.on_pit_road
+                   and snap.speed_kmh >= 40.0 and snap.lap_completed >= 1
+                   and not (snap.session_flags & FLAG_CHECKERED_BIT))
+        return self.coast.collect(snap, threshold_s=threshold,
+                                  power_delay_s=power_delay, enabled=enabled)
+
+    def coast_summary(self) -> dict | None:
+        return self.coast.summary()
+
+    def _collect_braking(self, snap: Snapshot):
         self._samples += 1
         if snap.brake > 0.3:
             self._brake_samples += 1

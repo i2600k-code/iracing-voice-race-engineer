@@ -17,7 +17,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .advice import AdviceEngine
+from .corners import CornerMapper
 from .history import HistoryStore
+from .personal import (briefing_text, find_session, focus_corners,
+                       ledger_coast_baseline, ledger_long_coast_count,
+                       load_personal_data)
 from .presets import load_presets, match_preset
 from .sectors import SectorTracker
 from .telemetry import CORNER_JA, Snapshot
@@ -72,6 +76,16 @@ DEFAULT_CONFIG = {
     "tire_change_wear": 0.45,      # recommend a tyre change at a stop at/below this remaining
     "pit_window_laps": 2.0,        # "pit within N laps" call when the deadline is this close
     "advice_enabled": False,       # v3 advice edition: --advice turns this on
+    # --- v7 personal coaching (TrackThirtyTwo ledger) ---
+    "coast_warn_s": 1.2,           # coasting blank that earns a call (per-car
+                                   # presets in cars.json override this)
+    "power_delay_warn_s": 2.5,     # throttle still shut this long after the
+                                   # steering unwinds -> late-power call
+    "personal_data_enabled": True, # session briefing + ledger comparison
+    "personal_data_file": None,    # default: personal_data.json next to main.py
+    "corner_mapping_enabled": True,  # Phase 2: corner position mapping
+    "calibration_file": None,      # default: corners_calibration.json
+    "calibrate_corners": False,    # --calibrate: record a calibration lap
     # --- v5 extras ---
     "live_delta_enabled": True,    # sector delta vs best, called mid-lap
     "pit_assist_enabled": True,    # pit-road entry / limiter / speed calls
@@ -94,6 +108,8 @@ DEFAULT_CONFIG = {
         "setup_bb": 3, "setup_diff": 3, "setup_eb": 3,
         "drs_zone": 10, "drs_open": 10, "track_temp": 300,
         "tire_compound": 10 ** 9, "tire_compound_change": 60,
+        "briefing": 10 ** 9, "coast_warn": 1, "power_delay": 1,
+        "corner_precall": 1, "corner_calibration": 10 ** 9,
     },
 }
 
@@ -161,6 +177,23 @@ class RaceEngineer:
         self._track_temp_last: float | None = None
         self._compound_name_prev: str = ""
         self._prev_best_lap: float | None = None
+        # v7: personal ledger data, session briefing, corner mapping.
+        self.personal: dict | None = None
+        if self.cfg.get("personal_data_enabled"):
+            try:
+                self.personal = load_personal_data(self.cfg.get("personal_data_file"))
+            except Exception:
+                self.personal = None
+        self._personal_session: dict | None = None
+        self._briefing_done = False
+        self.mapper: CornerMapper | None = None
+        if self.cfg.get("corner_mapping_enabled"):
+            try:
+                self.mapper = CornerMapper(self.cfg.get("calibration_file"))
+            except Exception:
+                self.mapper = None
+        self._mapper_done = False
+        self._calibrated = False
 
     # -- helpers ---------------------------------------------------------
     def _ready(self, key: str, now: float) -> bool:
@@ -351,6 +384,99 @@ class RaceEngineer:
         except Exception:
             pass
 
+    # -- personal ledger: briefing & corner mapping (v7) ----------------------
+    def personal_briefing(self, snap: Snapshot) -> str | None:
+        """Briefing text for this car @ track from the ledger, or None.
+
+        Used by the automatic session-start briefing and by Q&A
+        ('今日の重点は？'). No matching record -> None (stay silent).
+        """
+        if self.personal is None:
+            return None
+        session = self._personal_session
+        if session is None:
+            session = find_session(self.personal, snap.track_name, snap.car_name)
+            if session is not None:
+                self._personal_session = session
+        return briefing_text(session)
+
+    def _briefing(self, snap: Snapshot, out: list[Message], now: float):
+        """Automatic session-start briefing (user decision: automatic).
+
+        Fires once, as soon as car and track names are known. When the
+        ledger has no record for the combination, nothing is said.
+        Also arms the corner mapper (Phase 2) for this track.
+        """
+        if not self._mapper_done and snap.car_name and snap.track_name:
+            self._mapper_done = True
+            if self.mapper is not None:
+                focus = [c.get("name", "")
+                         for c in focus_corners(self._personal_session, 2)]
+                try:
+                    self.mapper.set_session(snap.track_name, focus)
+                except Exception:
+                    pass
+        if self._briefing_done:
+            return
+        if not snap.car_name or not snap.track_name:
+            return
+        self._briefing_done = True
+        try:
+            text = self.personal_briefing(snap)
+        except Exception:
+            text = None
+        if text:
+            self._emit(out, INFO, "briefing", text, now)
+            # Focus corners may only become known now; re-arm the mapper.
+            if self.mapper is not None and self._personal_session is not None:
+                focus = [c.get("name", "")
+                         for c in focus_corners(self._personal_session, 2)]
+                try:
+                    self.mapper.set_session(snap.track_name, focus)
+                except Exception:
+                    pass
+
+    def _corner_mapping(self, snap: Snapshot, out: list[Message], now: float):
+        """Phase 2: calibration recording, or focus-corner pre-calls."""
+        if self.mapper is None or not snap.on_track:
+            return
+        if self.cfg.get("calibrate_corners"):
+            if self._calibrated or self._personal_session is None:
+                return
+            names = self._personal_session.get("corner_order") or []
+            if not names:
+                return
+            try:
+                result = self.mapper.calibration_feed(
+                    snap, names, snap.track_name, snap.car_name)
+            except Exception:
+                return
+            if result:
+                self._calibrated = True
+                try:
+                    self.mapper.save_entry(result["track"], result["car"],
+                                           result["corners"])
+                    self.mapper.set_session(
+                        snap.track_name,
+                        [c.get("name", "") for c in
+                         focus_corners(self._personal_session, 2)])
+                except Exception:
+                    pass
+                self._emit(out, INFO, "corner_calibration",
+                           f"コーナーの位置合わせを保存したよ。"
+                           f"{len(result['corners'])}か所のコーナーを対応付けた。", now)
+            return
+        if not self.mapper.active:
+            return
+        try:
+            events = self.mapper.collect(snap)
+        except Exception:
+            return
+        if self.advice is None:
+            return   # measurement still ran; pre-calls are advice-edition only
+        for key, text in events:
+            self._emit(out, INFO, key, text, now)
+
     # -- pit lane assist (v5) -------------------------------------------------
     def _pit_assist(self, snap: Snapshot, out: list[Message], now: float):
         was = self._prev_on_pit_road
@@ -523,6 +649,57 @@ class RaceEngineer:
                 lines.append(f"  ラップ{lap_no}: {text}")
         if self._ers_seen:
             lines.append("ERS: バッテリー残量データを取得できた")
+        # v7: comparison against the TrackThirtyTwo ledger record.
+        if self._personal_session is not None:
+            ps = self._personal_session
+            lines.append("--- 台帳（TrackThirtyTwo）との比較 ---")
+            ledger_best = ps.get("best_lap_s")
+            if times and ledger_best:
+                try:
+                    sess_best = min(times)
+                    diff = sess_best - float(ledger_best)
+                    lines.append(f"ベストラップ: 台帳 {format_lap_time(float(ledger_best))}"
+                                 f" → 今回 {format_lap_time(sess_best)}（{diff:+.1f}秒）")
+                    if diff <= -0.05:
+                        summary_bits.append(f"台帳のベストより{-diff:.1f}秒速くなったよ")
+                except (TypeError, ValueError):
+                    pass
+            baseline = ledger_coast_baseline(ps)
+            coast = self.advice.coast_summary() if self.advice is not None else None
+            if baseline is not None and coast is not None:
+                base_total, _ = baseline
+                threshold = float(self.cfg.get("coast_warn_s", 1.2))
+                base_long = ledger_long_coast_count(ps, threshold)
+                avg_total = coast["avg_coast_total_s"]
+                avg_long = coast["avg_long_coast"]
+                lines.append(f"ペダルの空白（1ラップ平均）: 台帳 {base_total:.1f}秒"
+                             f" → 今回 {avg_total:.1f}秒")
+                lines.append(f"長い空白の回数（1ラップ平均）: 台帳 {base_long}回"
+                             f" → 今回 {avg_long:.1f}回")
+                if base_total - avg_total >= 0.5:
+                    summary_bits.append("ペダルの空白が前回データより減ってきたよ")
+            # Phase 2: per-corner comparison on this session's best lap,
+            # when a corner calibration was active.
+            if (self.mapper is not None and self.mapper.active and times
+                    and self.lap_records):
+                best_rec = min((r for r in self.lap_records if r.get("time")),
+                               key=lambda r: r["time"], default=None)
+                if best_rec is not None:
+                    # Mapper samples are keyed by lap_completed DURING the
+                    # lap, which is one less than the lap number the
+                    # crossing records for that same lap.
+                    measured = (self.mapper.corner_coast_for_lap(best_rec["lap"] - 1)
+                                or self.mapper.corner_coast_for_lap(best_rec["lap"]))
+                    ledger_by_name = {c.get("name"): c.get("coasting_s")
+                                      for c in ps.get("corners") or []
+                                      if isinstance(c, dict)}
+                    for corner in focus_corners(ps, 2):
+                        name = corner.get("name", "")
+                        before = ledger_by_name.get(name)
+                        after = measured.get(name)
+                        if before is not None and after is not None:
+                            lines.append(f"{name}の空白: 台帳 {float(before):.1f}秒"
+                                         f" → 今回 {after:.1f}秒（{after - float(before):+.1f}秒）")
         text = "\n".join(lines)
         summary = ""
         if summary_bits:
@@ -548,6 +725,7 @@ class RaceEngineer:
             sector_events = self.sectors.collect(snap)
             self._apply_preset(snap, out, now)
             self._history_load(snap, out, now)
+            self._briefing(snap, out, now)   # v7: automatic ledger briefing
             if snap.car_name:
                 self._car_seen = snap.car_name
             if snap.track_name:
@@ -559,6 +737,20 @@ class RaceEngineer:
 
         if self.advice is not None and snap.on_track:
             self.advice.collect(snap)
+            # v7 feature A: real-time coasting / late-power coaching.
+            # Failures here must never affect the standard calls.
+            try:
+                for key, text in self.advice.realtime_messages(snap, self):
+                    self._emit(out, INFO, key, text, now)
+            except Exception as exc:
+                print(f"[engineer] coaching error (ignored): {exc}", flush=True)
+
+        # v7 Phase 2: corner position mapping (calibration / pre-calls).
+        if snap.on_track:
+            try:
+                self._corner_mapping(snap, out, now)
+            except Exception as exc:
+                print(f"[engineer] corner mapping error (ignored): {exc}", flush=True)
 
         # Live delta (v5): at each sector boundary, this lap's cumulative
         # time vs the best-sector cumulative time.

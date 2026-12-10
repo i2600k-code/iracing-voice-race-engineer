@@ -1,0 +1,2109 @@
+{
+ "version": 1,
+ "source": "TrackThirtyTwo Coach ledger (Google Sheets)",
+ "spreadsheet_id": "1ACIKiSfQZ8xDnbrIsDbnsi2BKBRF_kZ4KKIaKfuKlzg",
+ "sessions": [
+  {
+   "session_id": 1,
+   "recorded_date": "2026-12-10",
+   "track": "Autódromo José Carlos Pace — Interlagos",
+   "car": "Mercedes-AMG W13 E Performance",
+   "track_short": "インテルラゴス",
+   "car_short": "W13",
+   "track_aliases": [
+    "interlagos",
+    "jose carlos pace",
+    "autódromo josé carlos pace"
+   ],
+   "car_aliases": [
+    "w13"
+   ],
+   "best_lap": "1:41.939",
+   "best_lap_s": 101.939,
+   "clean_laps": 1,
+   "potential_s": 2.5,
+   "note": "ボードに走行日時の表示なし。2026-12-10時点で表示されていたセッション。比較対象は自己ベストラップ。",
+   "corners": [
+    {
+     "name": "Turn 1",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.837,
+     "coasting_s": 2.2,
+     "corrections": 2,
+     "peak_g": 4.6,
+     "power_after_apex_s": 6.6,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.457,
+     "coasting_s": 3.0,
+     "corrections": 5,
+     "peak_g": 3.4,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.346,
+     "coasting_s": 2.2,
+     "corrections": 4,
+     "peak_g": 2.5,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 6",
+     "advice": "Trail-brake the entry",
+     "type": "ENTRY",
+     "loss_s": 0.328,
+     "coasting_s": 1.2,
+     "corrections": null,
+     "peak_g": 3.2,
+     "power_after_apex_s": 2.3,
+     "memo": "直線でブレーキを終えず、ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "Trail-brake the entry",
+     "type": "ENTRY",
+     "loss_s": 0.298,
+     "coasting_s": 1.2,
+     "corrections": null,
+     "peak_g": 4.9,
+     "power_after_apex_s": 1.9,
+     "memo": "直線でブレーキを終えず、ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.233,
+     "coasting_s": 0.5,
+     "corrections": null,
+     "peak_g": 4.0,
+     "power_after_apex_s": 2.1,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5",
+    "Turn 6"
+   ]
+  },
+  {
+   "session_id": 2,
+   "recorded_date": "2026-12-10",
+   "track": "Spa GP",
+   "car": "Super Formula SF23 - Toyota",
+   "track_short": "スパ",
+   "car_short": "SF23",
+   "track_aliases": [
+    "spa",
+    "francorchamps"
+   ],
+   "car_aliases": [
+    "sf23",
+    "super formula"
+   ],
+   "best_lap": "2:00.943",
+   "best_lap_s": 120.943,
+   "clean_laps": 2,
+   "potential_s": 2.5,
+   "note": "VS IDEAL +0.44s。Lap 2。",
+   "corners": [
+    {
+     "name": "Les Combes",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.457,
+     "coasting_s": 1.6,
+     "corrections": 4,
+     "peak_g": 4.2,
+     "power_after_apex_s": 3.3,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Stavelot 1",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.398,
+     "coasting_s": 1.5,
+     "corrections": 4,
+     "peak_g": 2.7,
+     "power_after_apex_s": 1.0,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Bruxelles",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.355,
+     "coasting_s": 1.8,
+     "corrections": 2,
+     "peak_g": 2.9,
+     "power_after_apex_s": 2.0,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Blanchimont 2",
+     "advice": "Get to power earlier",
+     "type": "POWER",
+     "loss_s": 0.309,
+     "coasting_s": null,
+     "corrections": 1,
+     "peak_g": 4.2,
+     "power_after_apex_s": 1.9,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Fagnes",
+     "advice": "Trail-brake",
+     "type": "ENTRY",
+     "loss_s": 0.301,
+     "coasting_s": 1.3,
+     "corrections": null,
+     "peak_g": 3.3,
+     "power_after_apex_s": 0.6,
+     "memo": "ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Blanchimont 1",
+     "advice": "Trail-brake",
+     "type": "ENTRY",
+     "loss_s": 0.24,
+     "coasting_s": 0.5,
+     "corrections": null,
+     "peak_g": 4.1,
+     "power_after_apex_s": 1.4,
+     "memo": "ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Pouhon",
+     "advice": "Trail-brake",
+     "type": "ENTRY",
+     "loss_s": 0.19,
+     "coasting_s": 1.5,
+     "corrections": null,
+     "peak_g": 3.3,
+     "power_after_apex_s": 0.7,
+     "memo": "ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Paul Frere",
+     "advice": "Trail-brake",
+     "type": "ENTRY",
+     "loss_s": 0.09,
+     "coasting_s": 1.7,
+     "corrections": null,
+     "peak_g": 2.9,
+     "power_after_apex_s": 2.5,
+     "memo": "ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Stavelot 2",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.046,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.7,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "La Source",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.045,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.3,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Raidillon",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.033,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.9,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Campus",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.029,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.8,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Malmedy",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.007,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.5,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.5,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.5,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.5,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.5,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    }
+   ],
+   "corner_order": [
+    "Blanchimont 1",
+    "Blanchimont 2",
+    "Bruxelles",
+    "Campus",
+    "Fagnes",
+    "La Source",
+    "Les Combes",
+    "Malmedy",
+    "Paul Frere",
+    "Pouhon",
+    "Raidillon",
+    "Stavelot 1",
+    "Stavelot 2",
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4"
+   ]
+  },
+  {
+   "session_id": 3,
+   "recorded_date": "2026-12-10",
+   "track": "Spa GP",
+   "car": "Mercedes-AMG W13 E Performance",
+   "track_short": "スパ",
+   "car_short": "W13",
+   "track_aliases": [
+    "spa",
+    "francorchamps"
+   ],
+   "car_aliases": [
+    "w13"
+   ],
+   "best_lap": "1:48.475",
+   "best_lap_s": 108.475,
+   "clean_laps": 1,
+   "potential_s": 2.5,
+   "note": "VS IDEAL on ideal。Lap 1。",
+   "corners": [
+    {
+     "name": "Les Combes",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.442,
+     "coasting_s": 1.6,
+     "corrections": 5,
+     "peak_g": 5.2,
+     "power_after_apex_s": 3.0,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Stavelot 1",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.403,
+     "coasting_s": 1.9,
+     "corrections": 4,
+     "peak_g": 4.2,
+     "power_after_apex_s": 0.7,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Bruxelles",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.361,
+     "coasting_s": 2.0,
+     "corrections": 2,
+     "peak_g": 4.7,
+     "power_after_apex_s": 1.4,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Blanchimont 2",
+     "advice": "Get to power earlier",
+     "type": "POWER",
+     "loss_s": 0.317,
+     "coasting_s": null,
+     "corrections": 4,
+     "peak_g": 5.2,
+     "power_after_apex_s": 1.8,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Stavelot 2",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.267,
+     "coasting_s": 0.6,
+     "corrections": 4,
+     "peak_g": 5.1,
+     "power_after_apex_s": 1.3,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Blanchimont 1",
+     "advice": "Trail-brake",
+     "type": "ENTRY",
+     "loss_s": 0.235,
+     "coasting_s": 0.8,
+     "corrections": null,
+     "peak_g": 5.0,
+     "power_after_apex_s": 0.8,
+     "memo": "ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Fagnes",
+     "advice": "Trail-brake",
+     "type": "ENTRY",
+     "loss_s": 0.202,
+     "coasting_s": 1.2,
+     "corrections": null,
+     "peak_g": 5.2,
+     "power_after_apex_s": 1.0,
+     "memo": "ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Pouhon",
+     "advice": "Trail-brake",
+     "type": "ENTRY",
+     "loss_s": 0.101,
+     "coasting_s": 0.6,
+     "corrections": null,
+     "peak_g": 4.7,
+     "power_after_apex_s": 0.8,
+     "memo": "ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Paul Frere",
+     "advice": "Trail-brake",
+     "type": "ENTRY",
+     "loss_s": 0.058,
+     "coasting_s": 1.2,
+     "corrections": null,
+     "peak_g": 3.9,
+     "power_after_apex_s": 0.7,
+     "memo": "ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "La Source",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.033,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 4.6,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Campus",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.025,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 5.1,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Malmedy",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.02,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 4.9,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Raidillon",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.017,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 5.2,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 4.8,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 4.8,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 4.8,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "On the pace",
+     "type": "PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 4.8,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    }
+   ],
+   "corner_order": [
+    "Blanchimont 1",
+    "Blanchimont 2",
+    "Bruxelles",
+    "Campus",
+    "Fagnes",
+    "La Source",
+    "Les Combes",
+    "Malmedy",
+    "Paul Frere",
+    "Pouhon",
+    "Raidillon",
+    "Stavelot 1",
+    "Stavelot 2",
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4"
+   ]
+  },
+  {
+   "session_id": 4,
+   "recorded_date": "2026-12-10",
+   "track": "Spa GP",
+   "car": "Dallara IR01",
+   "track_short": "スパ",
+   "car_short": "IR01",
+   "track_aliases": [
+    "spa",
+    "francorchamps"
+   ],
+   "car_aliases": [
+    "ir01"
+   ],
+   "best_lap": "1:52.797",
+   "best_lap_s": 112.797,
+   "clean_laps": 2,
+   "potential_s": 2.5,
+   "note": "VS IDEAL +0.41s。Lap 4。ピークG・グリップ使用率・路面状態はボード表示なし。",
+   "corners": [
+    {
+     "name": "Malmedy",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.597,
+     "coasting_s": 1.6,
+     "corrections": 3,
+     "peak_g": null,
+     "power_after_apex_s": 4.9,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Speakers Corner",
+     "advice": "Shorten the lift",
+     "type": "LIFT",
+     "loss_s": 0.508,
+     "coasting_s": 2.2,
+     "corrections": 1,
+     "peak_g": null,
+     "power_after_apex_s": 3.3,
+     "memo": "リフト（アクセルオフ）の時間を短くする"
+    },
+    {
+     "name": "Bus Stop Chicane 2",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.418,
+     "coasting_s": 1.5,
+     "corrections": 1,
+     "peak_g": null,
+     "power_after_apex_s": 3.1,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "La Source",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.303,
+     "coasting_s": 0.5,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": 3.3,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Fagnes 2",
+     "advice": "Shorten the lift",
+     "type": "LIFT",
+     "loss_s": 0.234,
+     "coasting_s": 1.0,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": 1.7,
+     "memo": "リフト（アクセルオフ）の時間を短くする"
+    },
+    {
+     "name": "Pouhon",
+     "advice": "Shorten the lift",
+     "type": "LIFT",
+     "loss_s": 0.181,
+     "coasting_s": 0.9,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": 1.0,
+     "memo": "リフト（アクセルオフ）の時間を短くする"
+    },
+    {
+     "name": "Campus",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.177,
+     "coasting_s": null,
+     "corrections": 2,
+     "peak_g": null,
+     "power_after_apex_s": 1.9,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Raidillon",
+     "advice": "Smooth your hands",
+     "type": "STEERING",
+     "loss_s": 0.048,
+     "coasting_s": null,
+     "corrections": 2,
+     "peak_g": null,
+     "power_after_apex_s": 0.2,
+     "memo": "ステアリング操作を滑らかにする"
+    },
+    {
+     "name": "Eau Rouge",
+     "advice": "Refine your line",
+     "type": "LINE",
+     "loss_s": 0.012,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": 0.2,
+     "memo": "走行ラインを磨く"
+    },
+    {
+     "name": "Paul Frère",
+     "advice": "Refine your line",
+     "type": "LINE",
+     "loss_s": 0.011,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": 0.2,
+     "memo": "走行ラインを磨く"
+    },
+    {
+     "name": "Blanchimont",
+     "advice": "Refine your line",
+     "type": "LINE",
+     "loss_s": 0.01,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": null,
+     "memo": "走行ラインを磨く"
+    },
+    {
+     "name": "Les Combes 1",
+     "advice": "On the pace",
+     "type": "ON THE PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Bruxelles",
+     "advice": "On the pace",
+     "type": "ON THE PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Fagnes 1",
+     "advice": "On the pace",
+     "type": "ON THE PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Bus Stop Chicane 1",
+     "advice": "On the pace",
+     "type": "ON THE PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    }
+   ],
+   "corner_order": [
+    "Blanchimont",
+    "Bruxelles",
+    "Bus Stop Chicane 1",
+    "Bus Stop Chicane 2",
+    "Campus",
+    "Eau Rouge",
+    "Fagnes 1",
+    "Fagnes 2",
+    "La Source",
+    "Les Combes 1",
+    "Malmedy",
+    "Paul Frère",
+    "Pouhon",
+    "Raidillon",
+    "Speakers Corner"
+   ]
+  },
+  {
+   "session_id": 5,
+   "recorded_date": "2026-12-10",
+   "track": "Interlagos",
+   "car": "Super Formula SF23 - Toyota",
+   "track_short": "インテルラゴス",
+   "car_short": "SF23",
+   "track_aliases": [
+    "interlagos",
+    "jose carlos pace"
+   ],
+   "car_aliases": [
+    "sf23",
+    "super formula"
+   ],
+   "best_lap": "1:20.593",
+   "best_lap_s": 80.593,
+   "clean_laps": 4,
+   "potential_s": 1.225,
+   "note": "VS IDEAL +0.20s。Lap 7。注目コーナー Turn 1。",
+   "corners": [
+    {
+     "name": "Turn 1",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.4,
+     "coasting_s": null,
+     "corrections": 4,
+     "peak_g": 3.9,
+     "power_after_apex_s": 3.0,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.32,
+     "coasting_s": null,
+     "corrections": 1,
+     "peak_g": 3.0,
+     "power_after_apex_s": 3.0,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.246,
+     "coasting_s": null,
+     "corrections": 2,
+     "peak_g": 3.2,
+     "power_after_apex_s": 2.0,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.137,
+     "coasting_s": 0.4,
+     "corrections": 3,
+     "peak_g": 3.7,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.122,
+     "coasting_s": 0.3,
+     "corrections": 3,
+     "peak_g": 2.5,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5"
+   ]
+  },
+  {
+   "session_id": 6,
+   "recorded_date": "2026-12-10",
+   "track": "Interlagos",
+   "car": "FIA F4",
+   "track_short": "インテルラゴス",
+   "car_short": "F4",
+   "track_aliases": [
+    "interlagos",
+    "jose carlos pace"
+   ],
+   "car_aliases": [
+    "f4",
+    "formula 4",
+    "fia f4"
+   ],
+   "best_lap": "1:40.699",
+   "best_lap_s": 100.699,
+   "clean_laps": 1,
+   "potential_s": 1.629,
+   "note": "VS IDEAL on ideal。Lap 2。",
+   "corners": [
+    {
+     "name": "Turn 5",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.561,
+     "coasting_s": 0.4,
+     "corrections": 4,
+     "peak_g": 2.2,
+     "power_after_apex_s": 4.0,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.503,
+     "coasting_s": null,
+     "corrections": 2,
+     "peak_g": 2.3,
+     "power_after_apex_s": 4.5,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 6",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.239,
+     "coasting_s": null,
+     "corrections": 3,
+     "peak_g": 1.9,
+     "power_after_apex_s": 1.6,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.147,
+     "coasting_s": 0.6,
+     "corrections": 2,
+     "peak_g": 2.0,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.107,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 2.1,
+     "power_after_apex_s": 1.1,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "Smooth your hands",
+     "type": "STEERING",
+     "loss_s": 0.071,
+     "coasting_s": null,
+     "corrections": 2,
+     "peak_g": 2.2,
+     "power_after_apex_s": 0.2,
+     "memo": "ステアリング操作を滑らかにする"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5",
+    "Turn 6"
+   ]
+  },
+  {
+   "session_id": 7,
+   "recorded_date": "2026-12-10",
+   "track": "Zandvoort CM.com",
+   "car": "Mercedes-AMG W13 E Performance",
+   "track_short": "ザントフォールト",
+   "car_short": "W13",
+   "track_aliases": [
+    "zandvoort"
+   ],
+   "car_aliases": [
+    "w13"
+   ],
+   "best_lap": "1:21.578",
+   "best_lap_s": 81.578,
+   "clean_laps": 1,
+   "potential_s": 2.5,
+   "note": "VS IDEAL on ideal。Lap 1。",
+   "corners": [
+    {
+     "name": "Turn 2",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 1.039,
+     "coasting_s": 6.0,
+     "corrections": 5,
+     "peak_g": 4.5,
+     "power_after_apex_s": 4.2,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 7",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.324,
+     "coasting_s": 1.0,
+     "corrections": 2,
+     "peak_g": 4.1,
+     "power_after_apex_s": 2.5,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.281,
+     "coasting_s": 1.5,
+     "corrections": null,
+     "peak_g": 3.6,
+     "power_after_apex_s": 1.7,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 6",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.228,
+     "coasting_s": 1.1,
+     "corrections": null,
+     "peak_g": 2.9,
+     "power_after_apex_s": 1.5,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.274,
+     "coasting_s": 0.8,
+     "corrections": 3,
+     "peak_g": 3.8,
+     "power_after_apex_s": 1.8,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.133,
+     "coasting_s": 0.3,
+     "corrections": 1,
+     "peak_g": 4.5,
+     "power_after_apex_s": 1.2,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.128,
+     "coasting_s": 0.7,
+     "corrections": 2,
+     "peak_g": 5.6,
+     "power_after_apex_s": 0.2,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 8",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.093,
+     "coasting_s": 0.2,
+     "corrections": 2,
+     "peak_g": 4.6,
+     "power_after_apex_s": 0.6,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5",
+    "Turn 6",
+    "Turn 7",
+    "Turn 8"
+   ]
+  },
+  {
+   "session_id": 8,
+   "recorded_date": "2026-12-10",
+   "track": "Zandvoort CM.com",
+   "car": "Porsche 911 GT3 R (992)",
+   "track_short": "ザントフォールト",
+   "car_short": "ポルシェGT3",
+   "track_aliases": [
+    "zandvoort"
+   ],
+   "car_aliases": [
+    "gt3 r",
+    "gt3"
+   ],
+   "best_lap": "1:41.625",
+   "best_lap_s": 101.625,
+   "clean_laps": 1,
+   "potential_s": 2.11,
+   "note": "VS IDEAL on ideal。Lap 2。",
+   "corners": [
+    {
+     "name": "Turn 6",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.31,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 1.8,
+     "power_after_apex_s": 3.1,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 7",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.318,
+     "coasting_s": 0.2,
+     "corrections": 3,
+     "peak_g": 2.1,
+     "power_after_apex_s": 2.2,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "Trail-brake",
+     "type": "BRAKING",
+     "loss_s": 0.25,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 2.3,
+     "power_after_apex_s": 2.5,
+     "memo": "ブレーキを残しながら曲がり始める"
+    },
+    {
+     "name": "Turn 8",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.252,
+     "coasting_s": null,
+     "corrections": 2,
+     "peak_g": 2.3,
+     "power_after_apex_s": 2.0,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.212,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 2.1,
+     "power_after_apex_s": 2.1,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "Release the brake earlier",
+     "type": "BRAKING",
+     "loss_s": 0.208,
+     "coasting_s": null,
+     "corrections": 1,
+     "peak_g": 2.3,
+     "power_after_apex_s": 1.8,
+     "memo": "ブレーキを早めに離す"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.225,
+     "coasting_s": null,
+     "corrections": 2,
+     "peak_g": 2.4,
+     "power_after_apex_s": 1.7,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.336,
+     "coasting_s": null,
+     "corrections": 10,
+     "peak_g": 2.9,
+     "power_after_apex_s": 0.9,
+     "memo": "もっと早くアクセルを開ける"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5",
+    "Turn 6",
+    "Turn 7",
+    "Turn 8"
+   ]
+  },
+  {
+   "session_id": 9,
+   "recorded_date": "2026-12-10",
+   "track": "Zandvoort CM.com",
+   "car": "Super Formula SF23 - Toyota",
+   "track_short": "ザントフォールト",
+   "car_short": "SF23",
+   "track_aliases": [
+    "zandvoort"
+   ],
+   "car_aliases": [
+    "sf23",
+    "super formula"
+   ],
+   "best_lap": "1:19.829",
+   "best_lap_s": 79.829,
+   "clean_laps": 4,
+   "potential_s": 2.111,
+   "note": "VS IDEAL +0.38s。Lap 4。注目コーナー Turn 2。",
+   "corners": [
+    {
+     "name": "Turn 7",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.451,
+     "coasting_s": 0.2,
+     "corrections": 2,
+     "peak_g": 3.2,
+     "power_after_apex_s": 3.8,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.389,
+     "coasting_s": 0.4,
+     "corrections": 2,
+     "peak_g": 4.5,
+     "power_after_apex_s": 2.7,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.303,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 2.9,
+     "power_after_apex_s": 3.0,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.21,
+     "coasting_s": 0.1,
+     "corrections": null,
+     "peak_g": 2.9,
+     "power_after_apex_s": 1.9,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 6",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.191,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 2.5,
+     "power_after_apex_s": 1.9,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.218,
+     "coasting_s": 0.5,
+     "corrections": 4,
+     "peak_g": 4.3,
+     "power_after_apex_s": 0.4,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "Release the brake earlier",
+     "type": "BRAKING",
+     "loss_s": 0.167,
+     "coasting_s": 0.1,
+     "corrections": null,
+     "peak_g": 4.0,
+     "power_after_apex_s": 1.5,
+     "memo": "ブレーキを早めに離す"
+    },
+    {
+     "name": "Turn 8",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.182,
+     "coasting_s": null,
+     "corrections": 2,
+     "peak_g": 3.6,
+     "power_after_apex_s": 1.3,
+     "memo": "もっと早くアクセルを開ける"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5",
+    "Turn 6",
+    "Turn 7",
+    "Turn 8"
+   ]
+  },
+  {
+   "session_id": 10,
+   "recorded_date": "2026-12-10",
+   "track": "Suzuka GP",
+   "car": "Mercedes-AMG W13 E Performance",
+   "track_short": "鈴鹿",
+   "car_short": "W13",
+   "track_aliases": [
+    "suzuka"
+   ],
+   "car_aliases": [
+    "w13"
+   ],
+   "best_lap": "1:34.535",
+   "best_lap_s": 94.535,
+   "clean_laps": 2,
+   "potential_s": 2.5,
+   "note": "VS IDEAL +0.27s。Lap 2。",
+   "corners": [
+    {
+     "name": "Final Corner",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.665,
+     "coasting_s": 0.8,
+     "corrections": 9,
+     "peak_g": 4.2,
+     "power_after_apex_s": 3.9,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "S Curves 1",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.425,
+     "coasting_s": 1.5,
+     "corrections": 5,
+     "peak_g": 5.5,
+     "power_after_apex_s": 1.2,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "200R",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.384,
+     "coasting_s": 0.4,
+     "corrections": 1,
+     "peak_g": 3.5,
+     "power_after_apex_s": 3.5,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Dunlop Curve",
+     "advice": "Shorten the lift",
+     "type": "LIFT",
+     "loss_s": 0.346,
+     "coasting_s": 1.7,
+     "corrections": 4,
+     "peak_g": 4.5,
+     "power_after_apex_s": 0.2,
+     "memo": "リフト（アクセルオフ）の時間を短くする"
+    },
+    {
+     "name": "Degner 2",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.339,
+     "coasting_s": 0.7,
+     "corrections": 4,
+     "peak_g": 5.9,
+     "power_after_apex_s": 1.7,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.342,
+     "coasting_s": 0.3,
+     "corrections": 4,
+     "peak_g": 4.5,
+     "power_after_apex_s": 2.4,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    }
+   ],
+   "corner_order": [
+    "200R",
+    "Degner 2",
+    "Dunlop Curve",
+    "Final Corner",
+    "S Curves 1",
+    "Turn 5"
+   ]
+  },
+  {
+   "session_id": 11,
+   "recorded_date": "2026-12-10",
+   "track": "Suzuka GP",
+   "car": "Super Formula SF23 - Toyota",
+   "track_short": "鈴鹿",
+   "car_short": "SF23",
+   "track_aliases": [
+    "suzuka"
+   ],
+   "car_aliases": [
+    "sf23",
+    "super formula"
+   ],
+   "best_lap": "1:53.784",
+   "best_lap_s": 113.784,
+   "clean_laps": 1,
+   "potential_s": 2.5,
+   "note": "VS IDEAL on ideal。Lap 1。",
+   "corners": [
+    {
+     "name": "Final Corner",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.535,
+     "coasting_s": 1.4,
+     "corrections": 3,
+     "peak_g": 4.1,
+     "power_after_apex_s": 4.8,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Degner 1",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.54,
+     "coasting_s": 0.1,
+     "corrections": 8,
+     "peak_g": 4.2,
+     "power_after_apex_s": 5.6,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "200R",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.272,
+     "coasting_s": 0.6,
+     "corrections": 2,
+     "peak_g": 3.3,
+     "power_after_apex_s": 2.6,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "S Curves 1",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.248,
+     "coasting_s": 0.3,
+     "corrections": 2,
+     "peak_g": 4.9,
+     "power_after_apex_s": 2.7,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 7",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.25,
+     "coasting_s": 0.1,
+     "corrections": 3,
+     "peak_g": 3.9,
+     "power_after_apex_s": 2.6,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Degner 2",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.323,
+     "coasting_s": 0.1,
+     "corrections": 9,
+     "peak_g": 4.4,
+     "power_after_apex_s": 2.2,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "S Curves 4",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.171,
+     "coasting_s": 0.4,
+     "corrections": 3,
+     "peak_g": 4.2,
+     "power_after_apex_s": 1.1,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Dunlop Curve",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.161,
+     "coasting_s": 0.1,
+     "corrections": 2,
+     "peak_g": 3.2,
+     "power_after_apex_s": 1.6,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    }
+   ],
+   "corner_order": [
+    "200R",
+    "Degner 1",
+    "Degner 2",
+    "Dunlop Curve",
+    "Final Corner",
+    "S Curves 1",
+    "S Curves 4",
+    "Turn 7"
+   ]
+  },
+  {
+   "session_id": 12,
+   "recorded_date": "2026-12-10",
+   "track": "Monza GP",
+   "car": "Mercedes-AMG W13 E Performance",
+   "track_short": "モンツァ",
+   "car_short": "W13",
+   "track_aliases": [
+    "monza"
+   ],
+   "car_aliases": [
+    "w13"
+   ],
+   "best_lap": "1:24.861",
+   "best_lap_s": 84.861,
+   "clean_laps": 2,
+   "potential_s": 1.159,
+   "note": "VS IDEAL +0.35s。Lap 8。",
+   "corners": [
+    {
+     "name": "Variante del Rettifilo 2",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.426,
+     "coasting_s": null,
+     "corrections": 3,
+     "peak_g": 3.8,
+     "power_after_apex_s": 3.5,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Variante della Roggia 1",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.306,
+     "coasting_s": null,
+     "corrections": 1,
+     "peak_g": 3.9,
+     "power_after_apex_s": 2.8,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Curva di Lesmo 1",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.145,
+     "coasting_s": 0.3,
+     "corrections": null,
+     "peak_g": 4.4,
+     "power_after_apex_s": 1.0,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Curva Parabolica",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.119,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.8,
+     "power_after_apex_s": 1.2,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Curva di Lesmo 2",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.112,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 5.1,
+     "power_after_apex_s": 1.1,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Variante Ascari 3",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.043,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 3.7,
+     "power_after_apex_s": 0.4,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Curva Grande",
+     "advice": "On the pace",
+     "type": "ON THE PACE",
+     "loss_s": 0.008,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Variante Ascari 1",
+     "advice": "On the pace",
+     "type": "ON THE PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    }
+   ],
+   "corner_order": [
+    "Curva di Lesmo 1",
+    "Curva di Lesmo 2",
+    "Curva Grande",
+    "Curva Parabolica",
+    "Variante Ascari 1",
+    "Variante Ascari 3",
+    "Variante del Rettifilo 2",
+    "Variante della Roggia 1"
+   ]
+  },
+  {
+   "session_id": 13,
+   "recorded_date": "2026-12-10",
+   "track": "Fuji Speedway",
+   "car": "Super Formula SF23 - Toyota",
+   "track_short": "富士スピードウェイ",
+   "car_short": "SF23",
+   "track_aliases": [
+    "fuji"
+   ],
+   "car_aliases": [
+    "sf23",
+    "super formula"
+   ],
+   "best_lap": "1:43.479",
+   "best_lap_s": 103.479,
+   "clean_laps": 1,
+   "potential_s": 2.5,
+   "note": "VS IDEAL on ideal。Lap 1。",
+   "corners": [
+    {
+     "name": "Turn 7",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.866,
+     "coasting_s": 0.7,
+     "corrections": 2,
+     "peak_g": 2.7,
+     "power_after_apex_s": 14.3,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 8",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.385,
+     "coasting_s": 2.9,
+     "corrections": 2,
+     "peak_g": 2.8,
+     "power_after_apex_s": 2.3,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.309,
+     "coasting_s": 0.9,
+     "corrections": 2,
+     "peak_g": 3.2,
+     "power_after_apex_s": 3.8,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.306,
+     "coasting_s": 0.4,
+     "corrections": 4,
+     "peak_g": 2.2,
+     "power_after_apex_s": 4.0,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "Release the brake earlier",
+     "type": "BRAKING",
+     "loss_s": 0.219,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 1.1,
+     "power_after_apex_s": 4.0,
+     "memo": "ブレーキを早めに離す"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.175,
+     "coasting_s": 1.4,
+     "corrections": null,
+     "peak_g": 3.7,
+     "power_after_apex_s": 1.1,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.151,
+     "coasting_s": 1.7,
+     "corrections": 1,
+     "peak_g": 2.7,
+     "power_after_apex_s": 1.1,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 6",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.089,
+     "coasting_s": 0.9,
+     "corrections": 1,
+     "peak_g": 2.2,
+     "power_after_apex_s": 1.1,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5",
+    "Turn 6",
+    "Turn 7",
+    "Turn 8"
+   ]
+  },
+  {
+   "session_id": 14,
+   "recorded_date": "2026-12-10",
+   "track": "Fuji Speedway",
+   "car": "Porsche 911 GT3 R (992)",
+   "track_short": "富士スピードウェイ",
+   "car_short": "ポルシェGT3",
+   "track_aliases": [
+    "fuji"
+   ],
+   "car_aliases": [
+    "gt3 r",
+    "gt3"
+   ],
+   "best_lap": "1:45.343",
+   "best_lap_s": 105.343,
+   "clean_laps": 3,
+   "potential_s": 2.5,
+   "note": "VS IDEAL +0.55s。Lap 2。",
+   "corners": [
+    {
+     "name": "Turn 4",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.536,
+     "coasting_s": 1.3,
+     "corrections": 1,
+     "peak_g": 1.9,
+     "power_after_apex_s": 4.3,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.505,
+     "coasting_s": 0.8,
+     "corrections": 3,
+     "peak_g": 1.9,
+     "power_after_apex_s": 4.3,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 7",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.477,
+     "coasting_s": 1.2,
+     "corrections": 4,
+     "peak_g": 2.1,
+     "power_after_apex_s": 3.1,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.303,
+     "coasting_s": 1.4,
+     "corrections": 2,
+     "peak_g": 2.2,
+     "power_after_apex_s": 1.2,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.279,
+     "coasting_s": 0.8,
+     "corrections": 1,
+     "peak_g": 2.0,
+     "power_after_apex_s": 2.0,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 6",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.216,
+     "coasting_s": 0.9,
+     "corrections": null,
+     "peak_g": 1.8,
+     "power_after_apex_s": 1.4,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "Trail-brake",
+     "type": "BRAKING",
+     "loss_s": 0.182,
+     "coasting_s": 0.4,
+     "corrections": null,
+     "peak_g": 1.9,
+     "power_after_apex_s": 1.6,
+     "memo": "ブレーキを残しながら曲がり始める"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5",
+    "Turn 6",
+    "Turn 7"
+   ]
+  },
+  {
+   "session_id": 15,
+   "recorded_date": "2026-12-10",
+   "track": "Fuji Speedway",
+   "car": "Mercedes-AMG W13 E Performance",
+   "track_short": "富士スピードウェイ",
+   "car_short": "W13",
+   "track_aliases": [
+    "fuji"
+   ],
+   "car_aliases": [
+    "w13"
+   ],
+   "best_lap": "1:24.193",
+   "best_lap_s": 84.193,
+   "clean_laps": 2,
+   "potential_s": 2.494,
+   "note": "VS IDEAL +1.01s。Lap 2。",
+   "corners": [
+    {
+     "name": "Turn 7",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.633,
+     "coasting_s": 2.5,
+     "corrections": null,
+     "peak_g": 2.9,
+     "power_after_apex_s": 2.6,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 3",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.508,
+     "coasting_s": 1.3,
+     "corrections": null,
+     "peak_g": 3.8,
+     "power_after_apex_s": 3.2,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 6",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.383,
+     "coasting_s": 2.2,
+     "corrections": 2,
+     "peak_g": 2.8,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.38,
+     "coasting_s": 1.5,
+     "corrections": 6,
+     "peak_g": 3.6,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.283,
+     "coasting_s": 0.3,
+     "corrections": null,
+     "peak_g": 3.7,
+     "power_after_apex_s": 2.3,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.189,
+     "coasting_s": 0.4,
+     "corrections": 2,
+     "peak_g": 4.3,
+     "power_after_apex_s": 0.8,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.119,
+     "coasting_s": 0.1,
+     "corrections": 4,
+     "peak_g": 2.8,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5",
+    "Turn 6",
+    "Turn 7"
+   ]
+  },
+  {
+   "session_id": 16,
+   "recorded_date": "2026-12-10",
+   "track": "Okayama",
+   "car": "FIA F4",
+   "track_short": "岡山",
+   "car_short": "F4",
+   "track_aliases": [
+    "okayama"
+   ],
+   "car_aliases": [
+    "f4",
+    "formula 4",
+    "fia f4"
+   ],
+   "best_lap": "1:43.807",
+   "best_lap_s": 103.807,
+   "clean_laps": 9,
+   "potential_s": 2.396,
+   "note": "VS IDEAL +1.52s。Lap 8。注目コーナー Turn 4。路面状態はボード表示なし。",
+   "corners": [
+    {
+     "name": "Turn 3",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.624,
+     "coasting_s": 0.4,
+     "corrections": null,
+     "peak_g": 1.6,
+     "power_after_apex_s": 5.6,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 9",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.503,
+     "coasting_s": null,
+     "corrections": 1,
+     "peak_g": 1.6,
+     "power_after_apex_s": 4.8,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 4",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.268,
+     "coasting_s": 1.8,
+     "corrections": null,
+     "peak_g": 2.0,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 2",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.348,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": null,
+     "power_after_apex_s": 3.5,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 8",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.355,
+     "coasting_s": 0.2,
+     "corrections": 1,
+     "peak_g": 1.5,
+     "power_after_apex_s": 3.0,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 6",
+     "advice": "Get to power earlier",
+     "type": "EXIT",
+     "loss_s": 0.217,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 1.4,
+     "power_after_apex_s": 2.2,
+     "memo": "もっと早くアクセルを開ける"
+    },
+    {
+     "name": "Turn 5",
+     "advice": "Stop coasting",
+     "type": "COAST",
+     "loss_s": 0.081,
+     "coasting_s": 0.5,
+     "corrections": null,
+     "peak_g": 1.5,
+     "power_after_apex_s": null,
+     "memo": "ブレーキを離してからアクセルを踏むまでの空白を詰める"
+    },
+    {
+     "name": "Turn 1",
+     "advice": "On the pace",
+     "type": "ON THE PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 1.5,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    },
+    {
+     "name": "Turn 7",
+     "advice": "On the pace",
+     "type": "ON THE PACE",
+     "loss_s": 0.0,
+     "coasting_s": null,
+     "corrections": null,
+     "peak_g": 1.6,
+     "power_after_apex_s": null,
+     "memo": "基準ペース通り"
+    }
+   ],
+   "corner_order": [
+    "Turn 1",
+    "Turn 2",
+    "Turn 3",
+    "Turn 4",
+    "Turn 5",
+    "Turn 6",
+    "Turn 7",
+    "Turn 8",
+    "Turn 9"
+   ]
+  }
+ ]
+}

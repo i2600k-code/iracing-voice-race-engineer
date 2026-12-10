@@ -13,7 +13,8 @@ from pathlib import Path
 
 # Only these config keys may be overridden by a preset.
 ALLOWED_KEYS = {"tire_temp_warn_c", "tire_temp_critical_c", "tire_wear_warn",
-                "water_temp_warn_c", "tire_change_wear"}
+                "water_temp_warn_c", "tire_change_wear",
+                "coast_warn_s"}   # v7: per-car coasting warning threshold
 
 
 def load_presets(path: str | Path | None = None) -> list[dict]:

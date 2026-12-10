@@ -55,6 +55,10 @@ def main() -> int:
                     help="Q&A input: auto = microphone if available, else console typing")
     ap.add_argument("--advice", action="store_true",
                     help="enable the v3 advice edition (one driving advice per lap)")
+    ap.add_argument("--calibrate", action="store_true",
+                    help="v7 Phase 2: record a corner calibration lap -- braking "
+                         "zones are matched to the ledger corner order and saved "
+                         "to corners_calibration.json (implies --advice)")
     ap.add_argument("--qa-recognizer", choices=["google", "vosk"], default="google",
                     help="speech recogniser: google (online) or vosk (offline, needs a model folder)")
     ap.add_argument("--speech-device", default=None,
@@ -83,6 +87,12 @@ def main() -> int:
     config = load_config(args.config)
     if args.advice:
         config["advice_enabled"] = True
+    if args.calibrate:
+        config["advice_enabled"] = True
+        config["calibrate_corners"] = True
+        print("Corner calibration mode (v7): drive a full lap at speed; the "
+              "braking zones will be matched to the ledger corner order and "
+              "saved to corners_calibration.json.")
     engineer = RaceEngineer(config)
     speech_device = args.speech_device or config.get("speech_device") or None
     speaker = Speaker(backend=speech, output_device=speech_device)
